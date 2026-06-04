@@ -1,4 +1,4 @@
-public class Producto implements Pagable,Serializable {
+public class Producto implements Pagable, Serializable {
 
     private String nombre;
     private double precio;
@@ -10,26 +10,46 @@ public class Producto implements Pagable,Serializable {
         this.cantidad = cantidad;
     }
 
-
-    public double cacularTotal() {
-        return this.precio * (double) this.cantidad;
+    public double calcularTotal() {
+        return this.precio * this.cantidad;
     }
-
 
     @Override
     public double calcularPagar() {
-        return this.precio * (double) this.cantidad;
+        return calcularTotal();
     }
 
     @Override
     public double aplicarDescuento(double porcentaje) {
-        double total = this.cacularTotal();
-        return total- (total*porcentaje);
+        double total = this.calcularTotal();
+        return total - (total * porcentaje / 100);
     }
 
     @Override
     public String descripcion() {
-        return String.format("Producto: %s | Precio: $.2f | Cantidad: %d | Total Descuento: $.2f",this.nombre ,this.precio,this.cantidad,this.aplicarDescuento(10));
+        return String.format(
+                "Producto: %s | Precio: $%.2f | Cantidad: %d | Total con descuento: $%.2f",
+                this.nombre,
+                this.precio,
+                this.cantidad,
+                this.aplicarDescuento(10)
+        );
+    }
+
+    @Override
+    public String serializar() {
+        return String.format(
+                "{tipo:'Producto', nombre:'%s', precio:%.2f, cantidad:%d, total:%.2f}",
+                this.nombre,
+                this.precio,
+                this.cantidad,
+                this.calcularTotal()
+        );
+    }
+
+    @Override
+    public String toString() {
+        return this.descripcion();
     }
 
     public String getNombre() {
@@ -42,14 +62,5 @@ public class Producto implements Pagable,Serializable {
 
     public int getCantidad() {
         return cantidad;
-    }
-
-    public String toString(){
-        return this.descripcion();
-    }
-
-    @Override
-    public String serializar() {
-        return "";
     }
 }
