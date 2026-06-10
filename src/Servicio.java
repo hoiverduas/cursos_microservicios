@@ -1,4 +1,4 @@
-public class Servicio implements Pagable, Serializable {
+public class Servicio implements Pagable {
 
     private String descripcion;
     private double precioHora;
@@ -10,52 +10,18 @@ public class Servicio implements Pagable, Serializable {
         this.horasTrabajadas = horasTrabajadas;
     }
 
+    @Override
     public double calcularTotal() {
-        return this.precioHora * this.horasTrabajadas;
+        return precioHora * horasTrabajadas;
     }
 
     @Override
-    public double calcularPagar() {
-        return calcularTotal();
+    public double aplicarDescuento(double pct) {
+        return calcularTotal() - (1 - pct);
     }
 
     @Override
-    public double aplicarDescuento(double porcentaje) {
-        double total = this.calcularTotal();
-        return total - (total * porcentaje / 100);
-    }
-
-    @Override
-    public String descripcion() {
-        return String.format(
-                "Servicio: %s | Precio/hora: $%.2f | Horas: %.1f | Total con descuento: $%.2f",
-                this.descripcion,
-                this.precioHora,
-                this.horasTrabajadas,
-                this.aplicarDescuento(20)
-        );
-    }
-
-    @Override
-    public String serializar() {
-        return String.format(
-                "{tipo:'Servicio', descripcion:'%s', precioHora:%.2f, horas:%.1f, total:%.2f}",
-                descripcion,
-                precioHora,
-                horasTrabajadas,
-                calcularTotal()
-        );
-    }
-
-    public String getDescripcion() {
-        return descripcion;
-    }
-
-    public double getHorasTrabajadas() {
-        return horasTrabajadas;
-    }
-
-    public double getPrecioHora() {
-        return precioHora;
+    public String resumen() {
+        return Pagable.super.resumen();
     }
 }

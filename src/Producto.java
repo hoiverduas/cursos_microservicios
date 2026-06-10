@@ -1,4 +1,6 @@
-public class Producto implements Pagable, Serializable {
+
+
+public class Producto implements Pagable {
 
     private String nombre;
     private double precio;
@@ -10,57 +12,19 @@ public class Producto implements Pagable, Serializable {
         this.cantidad = cantidad;
     }
 
+
+    @Override
     public double calcularTotal() {
-        return this.precio * this.cantidad;
+        return precio * cantidad;
     }
 
     @Override
-    public double calcularPagar() {
-        return calcularTotal();
+    public double aplicarDescuento(double pct) {
+        return calcularTotal() * (1 - pct);
     }
 
     @Override
-    public double aplicarDescuento(double porcentaje) {
-        double total = this.calcularTotal();
-        return total - (total * porcentaje / 100);
-    }
-
-    @Override
-    public String descripcion() {
-        return String.format(
-                "Producto: %s | Precio: $%.2f | Cantidad: %d | Total con descuento: $%.2f",
-                this.nombre,
-                this.precio,
-                this.cantidad,
-                this.aplicarDescuento(10)
-        );
-    }
-
-    @Override
-    public String serializar() {
-        return String.format(
-                "{tipo:'Producto', nombre:'%s', precio:%.2f, cantidad:%d, total:%.2f}",
-                this.nombre,
-                this.precio,
-                this.cantidad,
-                this.calcularTotal()
-        );
-    }
-
-    @Override
-    public String toString() {
-        return this.descripcion();
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public double getPrecio() {
-        return precio;
-    }
-
-    public int getCantidad() {
-        return cantidad;
+    public String resumen() {
+        return Pagable.super.resumen();
     }
 }
